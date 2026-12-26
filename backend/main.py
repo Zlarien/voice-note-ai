@@ -12,6 +12,9 @@ from dotenv import load_dotenv
 # Load environment variables
 load_dotenv()
 
+if not os.getenv("OPENAI_API_KEY"):
+    raise SystemExit("OPENAI_API_KEY is not set. Set it to run the backend. The page in frontend/ works without it.")
+
 # Initialize OpenAI client
 try:
     client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
